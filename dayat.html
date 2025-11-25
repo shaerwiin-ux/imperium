@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperium Dental Lab | Sistem Profesional Kedokteran Gigi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #f59e0b;
+            --dark: #0f172a;
+            --dark-card: #1e293b;
+            --dark-card-hover: #2d3748;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: rgba(255,255,255,0.1);
+            --shadow: 0 10px 25px rgba(0,0,0,0.2);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.3);
+            --shadow-sm: 0 4px 10px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 20%);
+        }
+        /* Header & Navigation */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+        .logo-text span {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-warning {
+            background: var(--secondary);
+            color: white;
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+        /* Services Section */
+        .section {
+            padding: 100px 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            opacity: 0.1;
+            transition: var(--transition);
+            z-index: 0;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+        .service-card:hover::before {
+            height: 100%;
+        }
+        .service-card-content {
+            position: relative;
+            z-index: 1;
+        }
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .service-features li {
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .service-features li i {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+        /* System Section */
+        .system-section {
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            padding: 3rem;
+            margin-top: 3rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+        .system-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: white;
+        }
+        .system-description {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            margin: 0 0.25rem;
+        }
+        .tab:hover {
+            color: var(--primary-light);
+        }
+        .tab.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            border-bottom: 2px solid var(--primary);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .form-row .form-group {
+            flex: 1;
+            min-width: 200px; /* Prevents collapsing on small screens */
+        }
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--dark-card);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            background: var(--dark-card-hover);
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        .badge-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .badge-confirmed {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        .badge-completed {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        /* Footer */
+        footer {
+            background: var(--dark-card);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--border);
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .w-100 {
+            width: 100%;
+        }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .d-flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .align-center { align-items: center; }
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* Sernua Status Styles */
+        .sernua-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        .sernua-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .sernua-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .sernua-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .sernua-form-section {
+            flex: 1;
+            min-width: 350px;
+            padding: 30px;
+            background: #f5f7fa;
+            border-right: 1px solid #e0e0e0;
+        }
+        .sernua-table-section {
+            flex: 2;
+            min-width: 700px;
+            padding: 30px;
+        }
+        .sernua-section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sernua-form-group {
+            margin-bottom: 20px;
+        }
+        .sernua-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sernua-form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            transition: var(--transition);
+            background: white;
+            color: #333;
+        }
+        .sernua-form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        .sernua-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .sernua-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .sernua-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+        .sernua-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .sernua-table tr:hover {
+            background-color: #f1f9ff;
+        }
+        .sernua-status-pending {
+            background: var(--warning);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .sernua-status-terkonfirmasi {
+            background: var(--secondary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .sernua-status-selesai {
+            background: var(--success);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        @media (max-width: 1100px) {
+            .sernua-content {
+                flex-direction: column;
+            }
+            .sernua-form-section {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+        }
+        @media (max-width: 768px) {
+            .sernua-table-section {
+                min-width: 100%;
+                overflow-x: auto;
+            }
+        }
+        /* Style untuk tombol print */
+        .print-btn {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        .print-btn:hover {
+            background: linear-gradient(135deg, #5a6268, #3d4348);
+            transform: translateY(-2px);
+        }
+        /* Style untuk status di dashboard pasien */
+        .patient-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        .patient-status-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .patient-status-confirmed {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        .patient-status-completed {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        /* Style untuk area print */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .print-section, .print-section * {
+                visibility: visible;
+            }
+            .print-section {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        .print-section {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: none;
+        }
+        .print-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .print-table th, .print-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .print-table th {
+            background-color: #f2f2f2;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .system-section {
+                padding: 1.5rem;
+            }
+            .admin-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <div class="logo-text">IMPERIUM <span>LAB</span></div>
+            </div>
+            <div class="nav-links">
+                <a href="#services">Layanan</a>
+                <a href="#system">Sistem</a>
+                <a href="#sernua">Sernua Status</a>
+                <a href="#contact">Kontak</a>
+                <a href="#" class="cta-button" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Masuk Sistem
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Imperium Dental Lab</h1>
+            <p>Layanan kesehatan gigi terpercaya untuk senyum sehat Anda</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    <i class="fas fa-teeth"></i> Lihat Layanan
+                </a>
+                <a href="https://wa.me/6282271543811" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-whatsapp"></i> Konsultasi Gratis
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Layanan Unggulan Kami</h2>
+                <p class="section-subtitle">Berbagai layanan kesehatan gigi dengan kualitas terbaik</p>
+            </div>
+            <div class="services-grid" id="servicesContainer">
+                <!-- Services will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+    <!-- System Section -->
+    <section class="section" id="system">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sistem Reservasi Online</h2>
+                <p class="section-subtitle">Kelola janji temu dan reservasi dengan mudah</p>
+            </div>
+            <div class="system-section">
+                <h3 class="system-title">Imperium Professional System</h3>
+                <p class="system-description">Masuk ke sistem untuk melakukan reservasi, melihat riwayat kunjungan, atau mengelola data pasien</p>
+                <div class="tabs">
+                    <button class="tab active" data-tab="login">Masuk</button>
+                    <button class="tab" data-tab="register">Daftar Pasien Baru</button>
+                </div>
+                <!-- Login Form -->
+                <div class="tab-content active" id="loginTab">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label" for="loginUsername">Username / Nama Pasien</label>
+                            <input type="text" class="form-control" id="loginUsername" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="loginPassword">Password / No. WhatsApp</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Contoh: 08123456789" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-sign-in-alt"></i> Masuk Sistem
+                        </button>
+                        <div id="loginMessage" class="mt-2"></div>
+                    </form>
+                </div>
+                <!-- Register Form -->
+                <div class="tab-content" id="registerTab">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label class="form-label" for="registerName">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="registerName" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="registerPhone">Nomor WhatsApp</label>
+                            <input type="tel" class="form-control" id="registerPhone" placeholder="Contoh: 08123456789" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-user-plus"></i> Daftar Akun Baru
+                        </button>
+                        <div id="registerMessage" class="mt-2"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Sernua Status Section -->
+    <section class="section" id="sernua">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sernua Status</h2>
+                <p class="section-subtitle">Sistem Manajemen Data Pasien Klinik Gigi</p>
+            </div>
+            <div class="sernua-container">
+                <div class="sernua-header">
+                    <h1><i class="fas fa-teeth-open"></i> SERNUA STATUS</h1>
+                    <p>Sistem Manajemen Data Pasien Klinik Gigi</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="sernuaTotalPatients">0</div>
+                            <div class="stat-label">Total Pasien</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="sernuaPendingCount">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="sernuaConfirmedCount">0</div>
+                            <div class="stat-label">Terkonfirmasi</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="sernuaCompletedCount">0</div>
+                            <div class="stat-label">Selesai</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sernua-content">
+                    <div class="sernua-form-section">
+                        <h2 class="sernua-section-title"><i class="fas fa-user-plus"></i> Input Data Pasien</h2>
+                        <form id="sernuaPatientForm">
+                            <div class="sernua-form-group">
+                                <label class="sernua-label" for="sernuaTanggal"><i class="far fa-calendar-alt"></i> Tanggal</label>
+                                <input type="date" class="sernua-form-control" id="sernuaTanggal" required>
+                            </div>
+                            <div class="sernua-form-group">
+                                <label class="sernua-label" for="sernuaNama"><i class="fas fa-user"></i> Nama Pasien</label>
+                                <input type="text" class="sernua-form-control" id="sernuaNama" placeholder="Masukkan nama lengkap pasien" required>
+                            </div>
+                            <div class="sernua-form-group">
+                                <label class="sernua-label" for="sernuaKontak"><i class="fas fa-phone"></i> Kontak (No. HP)</label>
+                                <input type="text" class="sernua-form-control" id="sernuaKontak" placeholder="Contoh: 081234567890" required>
+                            </div>
+                            <div class="sernua-form-group">
+                                <label class="sernua-label" for="sernuaLayanan"><i class="fas fa-teeth"></i> Layanan</label>
+                                <select class="sernua-form-control" id="sernuaLayanan" required>
+                                    <option value="">Pilih layanan</option>
+                                    <!-- Options will be populated by JavaScript -->
+                                </select>
+                            </div>
+                            <div class="sernua-form-group">
+                                <label class="sernua-label" for="sernuaBiaya"><i class="fas fa-money-bill-wave"></i> Biaya</label>
+                                <input type="text" class="sernua-form-control" id="sernuaBiaya" placeholder="Contoh: Rp 550.000" required>
+                            </div>
+                            <div class="sernua-form-group">
+                                <label class="sernua-label" for="sernuaStatus"><i class="fas fa-info-circle"></i> Status</label>
+                                <select class="sernua-form-control" id="sernuaStatus" required>
+                                    <option value="">Pilih status</option>
+                                    <option value="PENDING">PENDING</option>
+                                    <option value="TERKONFIRMASI">TERKONFIRMASI</option>
+                                    <option value="SELESAI">SELESAI</option>
+                                </select>
+                            </div>
+                            <div class="actions">
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Tambah Data Pasien</button>
+                                <button type="reset" class="btn btn-secondary"><i class="fas fa-redo"></i> Reset Form</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="sernua-table-section">
+                        <h2 class="sernua-section-title"><i class="fas fa-list-alt"></i> Data Pasien</h2>
+                        <div class="table-responsive">
+                            <table class="sernua-table">
+                                <thead>
+                                    <tr>
+                                        <th>TANGGAL</th>
+                                        <th>NAMA PASIEN</th>
+                                        <th>KONTAK</th>
+                                        <th>LAYANAN</th>
+                                        <th>BIAYA</th>
+                                        <th>STATUS</th>
+                                        <th>AKSI</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sernuaTableBody">
+                                    <!-- Data akan diisi oleh JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Dashboard (Hidden by default) -->
+    <section class="section dashboard" id="dashboard">
+        <div class="container">
+            <div class="system-section">
+                <div class="d-flex justify-between align-center mb-3">
+                    <h3 class="system-title" id="dashboardTitle">Dashboard Pasien</h3>
+                    <button class="btn btn-secondary" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </button>
+                </div>
+                <!-- Patient Dashboard -->
+                <div id="patientDashboard">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="reservation">Reservasi Baru</button>
+                        <button class="tab" data-tab="history">Riwayat Saya</button>
+                        <button class="tab" data-tab="status">Status Terkini</button>
+                    </div>
+                    <!-- Reservation Form -->
+                    <div class="tab-content active" id="reservationTab">
+                        <form id="reservationForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="patientName">Nama Pasien</label>
+                                    <input type="text" class="form-control" id="patientName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="patientPhone">No. WhatsApp</label>
+                                    <input type="tel" class="form-control" id="patientPhone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="patientAddress">Alamat Lengkap</label>
+                                <textarea class="form-control" id="patientAddress" rows="2" placeholder="Masukkan alamat lengkap" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="serviceType">Jenis Layanan</label>
+                                    <select class="form-control" id="serviceType" required>
+                                        <option value="">-- Pilih Layanan --</option>
+                                        <!-- Options will be populated by JavaScript -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="locationType">Lokasi Perawatan</label>
+                                    <select class="form-control" id="locationType">
+                                        <option value="Klinik">Datang ke Klinik</option>
+                                        <option value="Homecare">Homecare (Kunjungan)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="appointmentDate">Tanggal Reservasi</label>
+                                    <input type="date" class="form-control" id="appointmentDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="appointmentTime">Waktu Reservasi</label>
+                                    <input type="time" class="form-control" id="appointmentTime" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="text-center">
+                                    <p>Estimasi Biaya: <strong id="priceEstimate">Rp 0</strong></p>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fab fa-whatsapp"></i> Simpan & Konfirmasi via WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                    <!-- History Tab -->
+                    <div class="tab-content" id="historyTab">
+                        <div class="no-print">
+                            <button class="print-btn mb-2" onclick="printPatientHistory()">
+                                <i class="fas fa-print"></i> Cetak Riwayat
+                            </button>
+                        </div>
+                        <!-- Area untuk print -->
+                        <div class="print-section" id="printHistorySection">
+                            <div class="print-header">
+                                <h2>Riwayat Perawatan Gigi</h2>
+                                <p>Imperium Dental Lab</p>
+                                <p id="printPatientInfo"></p>
+                            </div>
+                            <table class="print-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Layanan</th>
+                                        <th>Biaya</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="printHistoryTable">
+                                    <!-- Data akan diisi oleh JavaScript -->
+                                </tbody>
+                            </table>
+                            <div class="text-center mt-3">
+                                <p>Dicetak pada: <span id="printDate"></span></p>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Layanan</th>
+                                        <th>Biaya</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTable">
+                                    <!-- History data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Status Tab -->
+                    <div class="tab-content" id="statusTab">
+                        <div class="no-print">
+                            <button class="print-btn mb-2" onclick="printCurrentStatus()">
+                                <i class="fas fa-print"></i> Cetak Status
+                            </button>
+                        </div>
+                        <!-- Area untuk print -->
+                        <div class="print-section" id="printStatusSection">
+                            <div class="print-header">
+                                <h2>Status Reservasi Terkini</h2>
+                                <p>Imperium Dental Lab</p>
+                                <p id="printStatusPatientInfo"></p>
+                            </div>
+                            <table class="print-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Layanan</th>
+                                        <th>Biaya</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="printStatusTable">
+                                    <!-- Data akan diisi oleh JavaScript -->
+                                </tbody>
+                            </table>
+                            <div class="text-center mt-3">
+                                <p>Dicetak pada: <span id="printStatusDate"></span></p>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Layanan</th>
+                                        <th>Biaya</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="currentStatusTable">
+                                    <!-- Current status data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Admin Dashboard -->
+                <div id="adminDashboard" class="hidden">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalPatients">0</div>
+                            <div class="stat-label">Total Pasien</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="pendingAppointments">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="confirmedAppointments">0</div>
+                            <div class="stat-label">Terkonfirmasi</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalRevenue">Rp 0</div>
+                            <div class="stat-label">Total Pendapatan</div>
+                        </div>
+                    </div>
+                    <div class="admin-controls mb-3">
+                        <input type="text" class="form-control" id="searchAdmin" placeholder="Cari nama pasien...">
+                        <select class="form-control" id="statusFilter">
+                            <option value="all">Semua Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Terkonfirmasi</option>
+                            <option value="completed">Selesai</option>
+                        </select>
+                        <button class="btn btn-primary" id="exportData">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Nama Pasien</th>
+                                    <th>Kontak</th>
+                                    <th>Layanan</th>
+                                    <th>Biaya</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTable">
+                                <!-- Admin data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Imperium Dental Lab</h3>
+                    <p>Layanan kesehatan gigi profesional untuk kebutuhan perawatan gigi Anda.</p>
+                    <div class="mt-2">
+                        <a href="https://wa.me/6282271543811" class="btn btn-primary">
+                            <i class="fab fa-whatsapp"></i> Hubungi Kami
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Scaling & Pembersihan</a></li>
+                        <li><a href="#services">Akrilik Denture</a></li>
+                        <li><a href="#services">Thermosen</a></li>
+                        <li><a href="#services">Valplast</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> 0822-7154-3811</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Kesehatan Gigi No. 123</li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 08.00 - 20.00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Imperium Dental Lab. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/6282271543811" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <script>
+        // Service Data - SESUAI PERMINTAAN
+        const servicesData = [
+            {
+                category: "SCALING",
+                items: [
+                    { name: "Scaling Gigi Umum", price: 200000 },
+                    { name: "Scaling Gigi Mahasiswa/Siswa", price: 50000 }
+                ]
+            },
+            {
+                category: "AKRILIK DENTURE",
+                items: [
+                    { name: "Plat + 1 Gigi", price: 150000 },
+                    { name: "& Next (Tambah)", price: 100000 },
+                    { name: "2 Gigi", price: 300000 },
+                    { name: "3 Gigi", price: 400000 },
+                    { name: "4 Gigi", price: 500000 },
+                    { name: "5 Gigi", price: 600000 },
+                    { name: "6 Gigi", price: 700000 },
+                    { name: "7 Gigi", price: 800000 },
+                    { name: "8 Gigi", price: 900000 },
+                    { name: "9 Gigi", price: 1000000 },
+                    { name: "10 Gigi", price: 1100000 },
+                    { name: "Full RA atau RB", price: 1500000 },
+                    { name: "Full RA & RB Comp", price: 3000000 },
+                    { name: "Repair", price: 100000 },
+                    { name: "Relaining", price: 350000 },
+                    { name: "Rebasing", price: 600000 },
+                    { name: "Retainer Busur Labial", price: 400000 }
+                ]
+            },
+            {
+                category: "THERMOSEN",
+                items: [
+                    { name: "Sadel 1-2 Gigi", price: 550000 },
+                    { name: "Bilateral 1-3 Gigi", price: 750000 },
+                    { name: "4-7 Gigi", price: 1000000 },
+                    { name: "Full RA atau RB", price: 1850000 },
+                    { name: "Full RA & RB Comp", price: 3800000 }
+                ]
+            },
+            {
+                category: "VALPLAST",
+                items: [
+                    { name: "Sadel 1-2 Gigi", price: 490000 },
+                    { name: "Bilateral 1-3 Gigi", price: 590000 },
+                    { name: "4-7 Gigi", price: 880000 }
+                ]
+            }
+        ];
+
+        // --- PENINGKATAN: Menggunakan fungsi async untuk operasi localStorage ---
+        const Storage = {
+            getItem: async (key) => {
+                return new Promise((resolve) => {
+                    try {
+                        const item = localStorage.getItem(key);
+                        resolve(item ? JSON.parse(item) : null);
+                    } catch (e) {
+                        console.error(`Error getting item from localStorage: ${key}`, e);
+                        resolve(null);
+                    }
+                });
+            },
+            setItem: async (key, value) => {
+                return new Promise((resolve) => {
+                    try {
+                        localStorage.setItem(key, JSON.stringify(value));
+                        resolve();
+                    } catch (e) {
+                        console.error(`Error setting item to localStorage: ${key}`, e);
+                    }
+                });
+            }
+        };
+
+        // --- PENINGKATAN: Menggunakan async/await untuk inisialisasi data ---
+        async function initializeData() {
+            try {
+                // Ambil data dari localStorage
+                const storedAppointments = await Storage.getItem('imperiumAppointments');
+                const storedSernuaPatients = await Storage.getItem('sernuaPatients');
+                const storedRegisteredPatients = await Storage.getItem('imperiumRegisteredPatients');
+
+                // Inisialisasi state aplikasi
+                window.appointments = storedAppointments || [];
+                window.sernuaPatients = storedSernuaPatients || [];
+                window.registeredPatients = storedRegisteredPatients || [];
+
+                console.log('Data loaded from localStorage');
+            } catch (error) {
+                console.error('Failed to initialize data:', error);
+                // Fallback ke array kosong jika terjadi error
+                window.appointments = [];
+                window.sernuaPatients = [];
+                window.registeredPatients = [];
+            }
+        }
+
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Render services
+        function renderServices() {
+            const container = document.getElementById('servicesContainer');
+            let html = '';
+            servicesData.forEach(category => {
+                category.items.forEach(service => {
+                    html += `
+                        <div class="service-card">
+                            <div class="service-card-content">
+                                <div class="service-icon">
+                                    <i class="fas fa-tooth"></i>
+                                </div>
+                                <h3 class="service-title">${service.name}</h3>
+                                <div class="service-price">${formatCurrency(service.price)}</div>
+                                <ul class="service-features">
+                                    <li><i class="fas fa-check"></i> Konsultasi gratis</li>
+                                    <li><i class="fas fa-check"></i> Tenaga profesional</li>
+                                    <li><i class="fas fa-check"></i> Garansi layanan</li>
+                                </ul>
+                                <a href="#system" class="btn btn-primary w-100">
+                                    <i class="fas fa-calendar-plus"></i> Reservasi Sekarang
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+            container.innerHTML = html;
+        }
+
+        // Populate service dropdown
+        function populateServiceDropdown() {
+            const dropdown = document.getElementById('serviceType');
+            let html = '<option value="">-- Pilih Layanan --</option>';
+            servicesData.forEach(category => {
+                html += `<optgroup label="${category.category}">`;
+                category.items.forEach(service => {
+                    html += `<option value="${service.price}">${service.name} - ${formatCurrency(service.price)}</option>`;
+                });
+                html += `</optgroup>`;
+            });
+            dropdown.innerHTML = html;
+        }
+
+        // Populate Sernua service dropdown
+        function populateSernuaServiceDropdown() {
+            const dropdown = document.getElementById('sernuaLayanan');
+            let html = '<option value="">Pilih layanan</option>';
+            servicesData.forEach(category => {
+                category.items.forEach(service => {
+                    html += `<option value="${service.name}">${service.name}</option>`;
+                });
+            });
+            dropdown.innerHTML = html;
+        }
+
+        // --- PENINGKATAN: Simpan data ke localStorage secara async ---
+        async function saveAppointments() {
+            await Storage.setItem('imperiumAppointments', window.appointments);
+        }
+
+        async function saveSernuaPatients() {
+            await Storage.setItem('sernuaPatients', window.sernuaPatients);
+        }
+
+        async function saveRegisteredPatients() {
+            await Storage.setItem('imperiumRegisteredPatients', window.registeredPatients);
+        }
+
+        // Generate unique ID
+        function generateId() {
+            return window.appointments.length > 0 ? Math.max(...window.appointments.map(a => a.id)) + 1 : 1;
+        }
+
+        // Generate unique ID for Sernua
+        function generateSernuaId() {
+            return window.sernuaPatients.length > 0 ? Math.max(...window.sernuaPatients.map(p => p.id)) + 1 : 1;
+        }
+
+        // --- PENINGKATAN: Generate unique ID for registered patients ---
+        function generateRegisteredPatientId() {
+            return window.registeredPatients.length > 0 ? Math.max(...window.registeredPatients.map(p => p.id)) + 1 : 1;
+        }
+
+        // Tab functionality
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(`${tabId}Tab`).classList.add('active');
+                    // Jika tab Riwayat atau Status diklik, render data
+                    if (tabId === 'history') {
+                        renderPatientHistory();
+                    } else if (tabId === 'status') {
+                        renderCurrentStatus();
+                    }
+                });
+            });
+        }
+
+        // Update price estimate
+        function initPriceEstimate() {
+            const serviceDropdown = document.getElementById('serviceType');
+            const priceEstimate = document.getElementById('priceEstimate');
+            serviceDropdown.addEventListener('change', () => {
+                const price = serviceDropdown.value;
+                priceEstimate.textContent = formatCurrency(price || 0);
+            });
+        }
+
+        // Render Sernua Status
+        function renderSernuaStatus() {
+            const tableBody = document.getElementById('sernuaTableBody');
+            tableBody.innerHTML = '';
+            if (window.sernuaPatients.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center">Tidak ada data pasien</td></tr>';
+                return;
+            }
+            // Urutkan pasien berdasarkan tanggal (terbaru di atas)
+            const sortedPatients = [...window.sernuaPatients].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+            sortedPatients.forEach(patient => {
+                const row = document.createElement('tr');
+                // Format tanggal
+                const dateObj = new Date(patient.tanggal);
+                const formattedDate = dateObj.toLocaleDateString('id-ID', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                });
+                // Tentukan class status
+                let statusClass = '';
+                if (patient.status === 'PENDING') statusClass = 'sernua-status-pending';
+                else if (patient.status === 'TERKONFIRMASI') statusClass = 'sernua-status-terkonfirmasi';
+                else if (patient.status === 'SELESAI') statusClass = 'sernua-status-selesai';
+                row.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${patient.nama}</td>
+                    <td>${patient.kontak}</td>
+                    <td>${patient.layanan}</td>
+                    <td>${patient.biaya}</td>
+                    <td><span class="${statusClass}">${patient.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-danger btn-sm" onclick="deleteSernuaPatient(${patient.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            // Update stats
+            updateSernuaStats();
+        }
+
+        // Update Sernua stats
+        function updateSernuaStats() {
+            const totalPatients = window.sernuaPatients.length;
+            const pendingCount = window.sernuaPatients.filter(p => p.status === 'PENDING').length;
+            const confirmedCount = window.sernuaPatients.filter(p => p.status === 'TERKONFIRMASI').length;
+            const completedCount = window.sernuaPatients.filter(p => p.status === 'SELESAI').length;
+            document.getElementById('sernuaTotalPatients').textContent = totalPatients;
+            document.getElementById('sernuaPendingCount').textContent = pendingCount;
+            document.getElementById('sernuaConfirmedCount').textContent = confirmedCount;
+            document.getElementById('sernuaCompletedCount').textContent = completedCount;
+        }
+
+        // Delete Sernua patient
+        async function deleteSernuaPatient(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data pasien ini?')) {
+                window.sernuaPatients = window.sernuaPatients.filter(patient => patient.id !== id);
+                await saveSernuaPatients();
+                renderSernuaStatus();
+            }
+        }
+
+        // Add Sernua patient
+        async function addSernuaPatient() {
+            // Ambil nilai dari form
+            const tanggal = document.getElementById('sernuaTanggal').value;
+            const nama = document.getElementById('sernuaNama').value;
+            const kontak = document.getElementById('sernuaKontak').value;
+            const layanan = document.getElementById('sernuaLayanan').value;
+            const biaya = document.getElementById('sernuaBiaya').value;
+            const status = document.getElementById('sernuaStatus').value;
+            // Validasi form
+            if (!tanggal || !nama || !kontak || !layanan || !biaya || !status) {
+                alert('Harap isi semua field!');
+                return;
+            }
+            // Buat objek pasien baru
+            const newPatient = {
+                id: generateSernuaId(),
+                tanggal: tanggal,
+                nama: nama,
+                kontak: kontak,
+                layanan: layanan,
+                biaya: biaya,
+                status: status
+            };
+            // Tambahkan ke array
+            window.sernuaPatients.push(newPatient);
+            // Simpan ke localStorage
+            await saveSernuaPatients();
+            // Render ulang tabel
+            renderSernuaStatus();
+            // Reset form
+            document.getElementById('sernuaPatientForm').reset();
+            document.getElementById('sernuaTanggal').valueAsDate = new Date();
+            // Tampilkan pesan sukses
+            alert('Data pasien berhasil ditambahkan!');
+        }
+
+        // Render patient history
+        function renderPatientHistory() {
+            const historyTable = document.getElementById('historyTable');
+            const patientName = document.getElementById('patientName').value;
+            const patientPhone = document.getElementById('patientPhone').value;
+            if (!patientName || !patientPhone) {
+                historyTable.innerHTML = '<tr><td colspan="4" class="text-center">Silakan login terlebih dahulu</td></tr>';
+                return;
+            }
+            // Filter appointments berdasarkan nama dan telepon pasien
+            const patientAppointments = window.appointments.filter(apt =>
+                apt.name === patientName && apt.phone === patientPhone
+            );
+            // Urutkan berdasarkan tanggal (terbaru di atas)
+            patientAppointments.sort((a, b) => new Date(b.date) - new Date(a.date));
+            let html = '';
+            if (patientAppointments.length === 0) {
+                html = '<tr><td colspan="4" class="text-center">Tidak ada riwayat reservasi</td></tr>';
+            } else {
+                patientAppointments.forEach(appointment => {
+                    let statusClass = '';
+                    if (appointment.status === 'pending') statusClass = 'patient-status-pending';
+                    else if (appointment.status === 'confirmed') statusClass = 'patient-status-confirmed';
+                    else if (appointment.status === 'completed') statusClass = 'patient-status-completed';
+                    html += `
+                        <tr>
+                            <td>${appointment.date} ${appointment.time}</td>
+                            <td>${appointment.service}</td>
+                            <td>${formatCurrency(appointment.price)}</td>
+                            <td><span class="patient-status ${statusClass}">${appointment.status}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+            historyTable.innerHTML = html;
+            // Juga update data untuk print
+            updatePrintHistoryData(patientName, patientPhone, patientAppointments);
+        }
+
+        // Render current status
+        function renderCurrentStatus() {
+            const currentStatusTable = document.getElementById('currentStatusTable');
+            const patientName = document.getElementById('patientName').value;
+            const patientPhone = document.getElementById('patientPhone').value;
+            if (!patientName || !patientPhone) {
+                currentStatusTable.innerHTML = '<tr><td colspan="4" class="text-center">Silakan login terlebih dahulu</td></tr>';
+                return;
+            }
+            // Filter appointments berdasarkan nama dan telepon pasien
+            const patientAppointments = window.appointments.filter(apt =>
+                apt.name === patientName && apt.phone === patientPhone
+            );
+            // Urutkan berdasarkan tanggal (terbaru di atas)
+            patientAppointments.sort((a, b) => new Date(b.date) - new Date(a.date));
+            // Ambil hanya 5 reservasi terbaru
+            const recentAppointments = patientAppointments.slice(0, 5);
+            let html = '';
+            if (recentAppointments.length === 0) {
+                html = '<tr><td colspan="4" class="text-center">Tidak ada reservasi terbaru</td></tr>';
+            } else {
+                recentAppointments.forEach(appointment => {
+                    let statusClass = '';
+                    if (appointment.status === 'pending') statusClass = 'patient-status-pending';
+                    else if (appointment.status === 'confirmed') statusClass = 'patient-status-confirmed';
+                    else if (appointment.status === 'completed') statusClass = 'patient-status-completed';
+                    html += `
+                        <tr>
+                            <td>${appointment.date} ${appointment.time}</td>
+                            <td>${appointment.service}</td>
+                            <td>${formatCurrency(appointment.price)}</td>
+                            <td><span class="patient-status ${statusClass}">${appointment.status}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+            currentStatusTable.innerHTML = html;
+            // Juga update data untuk print
+            updatePrintStatusData(patientName, patientPhone, recentAppointments);
+        }
+
+        // Update data untuk print riwayat
+        function updatePrintHistoryData(patientName, patientPhone, appointments) {
+            const printPatientInfo = document.getElementById('printPatientInfo');
+            const printHistoryTable = document.getElementById('printHistoryTable');
+            const printDate = document.getElementById('printDate');
+            printPatientInfo.textContent = `Nama: ${patientName} | Telepon: ${patientPhone}`;
+            let html = '';
+            if (appointments.length === 0) {
+                html = '<tr><td colspan="4" class="text-center">Tidak ada riwayat reservasi</td></tr>';
+            } else {
+                appointments.forEach(appointment => {
+                    html += `
+                        <tr>
+                            <td>${appointment.date} ${appointment.time}</td>
+                            <td>${appointment.service}</td>
+                            <td>${formatCurrency(appointment.price)}</td>
+                            <td>${appointment.status}</td>
+                        </tr>
+                    `;
+                });
+            }
+            printHistoryTable.innerHTML = html;
+            const now = new Date();
+            printDate.textContent = now.toLocaleDateString('id-ID', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Update data untuk print status
+        function updatePrintStatusData(patientName, patientPhone, appointments) {
+            const printStatusPatientInfo = document.getElementById('printStatusPatientInfo');
+            const printStatusTable = document.getElementById('printStatusTable');
+            const printStatusDate = document.getElementById('printStatusDate');
+            printStatusPatientInfo.textContent = `Nama: ${patientName} | Telepon: ${patientPhone}`;
+            let html = '';
+            if (appointments.length === 0) {
+                html = '<tr><td colspan="4" class="text-center">Tidak ada reservasi terbaru</td></tr>';
+            } else {
+                appointments.forEach(appointment => {
+                    html += `
+                        <tr>
+                            <td>${appointment.date} ${appointment.time}</td>
+                            <td>${appointment.service}</td>
+                            <td>${formatCurrency(appointment.price)}</td>
+                            <td>${appointment.status}</td>
+                        </tr>
+                    `;
+                });
+            }
+            printStatusTable.innerHTML = html;
+            const now = new Date();
+            printStatusDate.textContent = now.toLocaleDateString('id-ID', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Print patient history
+        function printPatientHistory() {
+            document.getElementById('printHistorySection').style.display = 'block';
+            window.print();
+            document.getElementById('printHistorySection').style.display = 'none';
+        }
+
+        // Print current status
+        function printCurrentStatus() {
+            document.getElementById('printStatusSection').style.display = 'block';
+            window.print();
+            document.getElementById('printStatusSection').style.display = 'none';
+        }
+
+        // Form submission handlers
+        function initForms() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const username = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value.trim();
+
+                // Simple validation
+                if (!username || !password) {
+                    showMessage('loginMessage', 'Harap isi semua field', 'error');
+                    return;
+                }
+
+                // Check for admin login
+                if (username === 'admin' && password === '@lhid@y@h12') {
+                    showDashboard('admin');
+                    showMessage('loginMessage', 'Login admin berhasil!', 'success');
+                } else {
+                    // --- PENINGKATAN: Cek login pasien terdaftar dengan validasi ketat ---
+                    const foundPatient = window.registeredPatients.find(p => p.name === username && p.phone === password);
+                    if (foundPatient) {
+                        showDashboard('patient');
+                        document.getElementById('patientName').value = username;
+                        document.getElementById('patientPhone').value = password;
+                        showMessage('loginMessage', 'Login berhasil!', 'success');
+                        // Render data pasien setelah login
+                        renderPatientHistory();
+                        renderCurrentStatus();
+                    } else {
+                        // Tolak login jika tidak terdaftar
+                        showMessage('loginMessage', 'Nama atau nomor WhatsApp tidak terdaftar. Silakan daftar terlebih dahulu.', 'error');
+                    }
+                }
+            });
+
+            // Register form
+            document.getElementById('registerForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const name = document.getElementById('registerName').value.trim();
+                const phone = document.getElementById('registerPhone').value.trim();
+
+                if (!name || !phone) {
+                    showMessage('registerMessage', 'Harap isi semua field', 'error');
+                    return;
+                }
+                if (!/^\d{10,15}$/.test(phone)) { // Validasi nomor telepon
+                    showMessage('registerMessage', 'Nomor telepon tidak valid (10-15 digit angka)', 'error');
+                    return;
+                }
+
+                // --- PENINGKATAN: Cek apakah pasien sudah terdaftar ---
+                const existingPatient = window.registeredPatients.find(p => p.name === name || p.phone === phone);
+                if (existingPatient) {
+                    showMessage('registerMessage', 'Nama atau nomor WhatsApp sudah terdaftar sebelumnya.', 'error');
+                    return;
+                }
+
+                // --- PENINGKATAN: Simpan data pendaftaran ---
+                const newRegisteredPatient = {
+                    id: generateRegisteredPatientId(),
+                    name: name,
+                    phone: phone,
+                    registeredAt: new Date().toISOString()
+                };
+                window.registeredPatients.push(newRegisteredPatient);
+                await saveRegisteredPatients(); // Simpan ke localStorage
+
+                // Show success and switch to login
+                showMessage('registerMessage', 'Pendaftaran berhasil! Silakan login.', 'success');
+                document.querySelector('[data-tab="login"]').click();
+                document.getElementById('loginUsername').value = name;
+                document.getElementById('loginPassword').value = phone;
+                // Reset form
+                document.getElementById('registerForm').reset();
+            });
+
+            // Reservation form
+            document.getElementById('reservationForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const name = document.getElementById('patientName').value.trim();
+                const phone = document.getElementById('patientPhone').value.trim();
+                const address = document.getElementById('patientAddress').value.trim();
+                const service = document.getElementById('serviceType');
+                const serviceText = service.options[service.selectedIndex].text;
+                const price = service.value;
+                const location = document.getElementById('locationType').value;
+                const date = document.getElementById('appointmentDate').value;
+                const time = document.getElementById('appointmentTime').value;
+
+                if (!name || !phone || !address || !price || !date || !time) {
+                    alert('Harap lengkapi semua data reservasi!');
+                    return;
+                }
+
+                // Create new appointment
+                const newAppointment = {
+                    id: generateId(),
+                    name: name,
+                    phone: phone,
+                    address: address,
+                    service: serviceText,
+                    price: parseInt(price),
+                    location: location,
+                    date: date,
+                    time: time,
+                    status: 'pending',
+                    createdAt: new Date().getTime()
+                };
+                window.appointments.push(newAppointment);
+                await saveAppointments(); // Simpan ke localStorage
+
+                // Create WhatsApp message
+                const message = `Halo Admin Imperium Dental Lab,%0A%0ASaya ingin melakukan reservasi dengan detail berikut:%0A%0A- Nama: *${name}*%0A- No. WhatsApp: ${phone}%0A- Alamat: ${address}%0A- Layanan: ${serviceText}%0A- Biaya: ${formatCurrency(parseInt(price))}%0A- Lokasi: ${location}%0A- Tanggal: ${date}%0A- Waktu: ${time}%0A%0AMohon konfirmasi ketersediaan jadwal. Terima kasih.`;
+
+                // Open WhatsApp
+                window.open(`https://wa.me/6282271543811?text=${message}`, '_blank');
+
+                // Show success message
+                alert('Reservasi berhasil! WhatsApp telah dibuka untuk konfirmasi.');
+
+                // Reset form
+                document.getElementById('reservationForm').reset();
+                document.getElementById('priceEstimate').textContent = 'Rp 0';
+
+                // Update riwayat dan status terkini
+                renderPatientHistory();
+                renderCurrentStatus();
+            });
+
+            // Sernua patient form
+            document.getElementById('sernuaPatientForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await addSernuaPatient();
+            });
+        }
+
+        // Show message
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.color = type === 'error' ? '#ef4444' : '#10b981';
+            element.style.fontWeight = '600';
+            // Clear message after 5 seconds
+            setTimeout(() => {
+                element.textContent = '';
+            }, 5000);
+        }
+
+        // Show dashboard
+        function showDashboard(role) {
+            document.getElementById('system').scrollIntoView({ behavior: 'smooth' });
+            document.querySelector('.system-section').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            if (role === 'admin') {
+                document.getElementById('dashboardTitle').textContent = 'Dashboard Admin';
+                document.getElementById('patientDashboard').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                // Fungsi renderAdminDashboard() tidak diubah
+            } else {
+                document.getElementById('dashboardTitle').textContent = 'Dashboard Pasien';
+                document.getElementById('patientDashboard').classList.remove('hidden');
+                document.getElementById('adminDashboard').classList.add('hidden');
+                // Render data pasien setelah login
+                renderPatientHistory();
+                renderCurrentStatus();
+            }
+        }
+
+        // Logout function
+        function initLogout() {
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                document.getElementById('dashboard').style.display = 'none';
+                document.querySelector('.system-section').style.display = 'block';
+                document.querySelector('[data-tab="login"]').click();
+                // Reset form input
+                document.getElementById('patientName').value = '';
+                document.getElementById('patientPhone').value = '';
+            });
+        }
+
+        // Initialize the app
+        async function initApp() {
+            // Inisialisasi data dari localStorage
+            await initializeData();
+
+            // Inisialisasi UI dan fungsi
+            renderServices();
+            populateServiceDropdown();
+            populateSernuaServiceDropdown();
+            initTabs();
+            initPriceEstimate();
+            initForms();
+            initLogout();
+            renderSernuaStatus();
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+            document.getElementById('sernuaTanggal').valueAsDate = new Date();
+
+            // Set current time as default
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('appointmentTime').value = `${hours}:${minutes}`;
+
+            console.log('Imperium Dental Lab System initialized.');
+        }
+
+        // Start the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
